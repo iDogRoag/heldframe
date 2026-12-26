@@ -1,18 +1,44 @@
 {
-  "name": "page-recorder",
+  "name": "heldframe",
   "version": "0.1.0",
   "description": "Record a web page as a smooth video. CSS animations, transitions, scripts and videos all follow one clock.",
   "type": "module",
   "license": "MIT",
   "author": "Ido Groag",
-  "bin": { "page-recorder": "src/cli.js" },
+  "bin": {
+    "heldframe": "src/cli.js"
+  },
   "exports": "./src/index.js",
-  "files": ["src"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test --test-timeout=60000 test/*.test.js",
-    "example": "node src/cli.js example/index.html --size 1280x720 --seconds 12 --fps 60 --output example/film.mp4"
+    "example": "node src/cli.js example/index.html --size 1280x720 --seconds 30 --fps 60 --output example/film.mp4"
   },
-  "keywords": ["video", "record", "web page", "css animation", "transition", "requestAnimationFrame", "playwright", "ffmpeg", "mp4"],
-  "dependencies": { "playwright-core": "^1.60.0" }
+  "keywords": [
+    "video",
+    "record",
+    "web page",
+    "css animation",
+    "transition",
+    "requestAnimationFrame",
+    "playwright",
+    "ffmpeg",
+    "mp4"
+  ],
+  "dependencies": {
+    "playwright-core": "^1.60.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iDogRoag/heldframe.git"
+  },
+  "homepage": "https://github.com/iDogRoag/heldframe#readme",
+  "bugs": {
+    "url": "https://github.com/iDogRoag/heldframe/issues"
+  }
 }

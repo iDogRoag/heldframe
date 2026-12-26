@@ -11,7 +11,7 @@ import { serve } from './serve.js';
 const PAGES = fileURLToPath(new URL('../pages', import.meta.url));
 
 export async function openLab() {
-  const folder = await mkdtemp(join(tmpdir(), 'page-recorder-test-'));
+  const folder = await mkdtemp(join(tmpdir(), 'heldframe-test-'));
   await cp(PAGES, folder, { recursive: true });
   makeCountingVideo(join(folder, 'counting.webm'), 3);
   makeCountingVideo(join(folder, 'short.webm'), 1);

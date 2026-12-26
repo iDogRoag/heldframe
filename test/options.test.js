@@ -17,7 +17,7 @@ describe('options', () => {
   });
 
   test('turns the path of a file into an address', () => {
-    const file = join(mkdtempSync(join(tmpdir(), 'page-recorder-')), 'a page.html');
+    const file = join(mkdtempSync(join(tmpdir(), 'heldframe-')), 'a page.html');
     writeFileSync(file, '');
     assert.equal(checkOptions({ url: file }).url, pathToFileURL(file).href);
   });

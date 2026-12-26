@@ -1,10 +1,10 @@
-# page-recorder
+# heldframe
 
 Records a web page as a smooth MP4.
 
 [![Twelve beads on wires, moved by CSS, JavaScript and a video file](example/film.jpg)](example/film.mp4)
 
-A screen recorder films the page while it runs, so when the computer is busy, the film stutters. page-recorder holds the page's clock instead. It moves the time forward by one picture, waits until everything is drawn, takes the picture, and goes on. A picture may take a second to make. The film is still smooth.
+A screen recorder films the page while it runs, so when the computer is busy, the film stutters. heldframe holds the page's clock instead. It moves the time forward by one picture, waits until everything is drawn, takes the picture, and goes on. A picture may take a second to make. The film is still smooth.
 
 CSS animations, CSS transitions, scripts and `<video>` all follow that one clock. You don't change the page.
 
@@ -15,11 +15,11 @@ The film above is [one page](example/index.html) where each colour is moved in a
 You need [Node](https://nodejs.org) 20 or newer, [ffmpeg](https://ffmpeg.org/download.html), and Google Chrome.
 
 ```sh
-npm install page-recorder
-npx page-recorder https://example.com --seconds 8 --size 1920x1080 --output film.mp4
+npm install github:iDogRoag/heldframe
+npx heldframe https://example.com --seconds 8 --size 1920x1080 --output film.mp4
 ```
 
-An HTML file on your computer works too: `npx page-recorder my-page.html`.
+An HTML file on your computer works too: `npx heldframe my-page.html`.
 
 | Option | What it does | If left out |
 |---|---|---|
@@ -36,7 +36,7 @@ An HTML file on your computer works too: `npx page-recorder my-page.html`.
 ## In a script
 
 ```js
-import { record } from 'page-recorder';
+import { record } from 'heldframe';
 
 await record({
   url: 'https://example.com',
@@ -55,7 +55,7 @@ await record({
 If you already use Playwright, you can take only the clock:
 
 ```js
-import { clockScript } from 'page-recorder';
+import { clockScript } from 'heldframe';
 
 await context.addInitScript(clockScript());
 const page = await context.newPage();
@@ -83,7 +83,7 @@ All of these are good at something else. This is what their own pages said on 26
 
 | | What it is | Unchanged pages | CSS animations and transitions | `<video>` in the page |
 |---|---|---|---|---|
-| **page-recorder** | small command and library | yes | yes | yes |
+| **heldframe** | small command and library | yes | yes | yes |
 | [pagereel](https://github.com/iliev-blnk/pagereel) | page to video, and a kit for making reels with an AI agent | yes | yes | only if the page has its own `seek()` |
 | [overcrank](https://github.com/upspawn/overcrank) | page to video, very fast for canvas and WebGL | yes | no | when driven by JavaScript |
 | [timecut](https://github.com/tungs/timecut) | page to video, the best known of its kind | yes | "will likely not render as intended" | yes |
