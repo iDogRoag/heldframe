@@ -1,0 +1,14 @@
+<!doctype html>
+<script>
+  window.log = [];
+  const say = word => log.push([word, performance.now()]);
+  setTimeout(say, 300, 'late');
+  setTimeout(say, 100, 'early');
+  const every = setInterval(say, 200, 'again');
+  setTimeout(() => clearInterval(every), 700);
+  clearTimeout(setTimeout(say, 50, 'never'));
+  setTimeout(() => { throw new Error('a broken timer'); }, 120);
+  window.zeros = 0;
+  (function busy() { zeros += 1; setTimeout(busy, 0); })();
+  window.born = { date: Date.now(), made: +new Date(), text: typeof Date(), fixed: +new Date(2020, 0, 1), isDate: new Date() instanceof Date };
+</script>

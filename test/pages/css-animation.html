@@ -1,0 +1,24 @@
+<!doctype html>
+<style>
+  .box { position: absolute; left: 0; width: 20px; height: 20px; background: #000; }
+  #moves { animation: move 1s linear forwards; }
+  #late { animation: move 1s linear 500ms forwards; }
+  #loops { animation: move 1s linear infinite; }
+  #stops { animation: move 1s linear forwards; }
+  @keyframes move { to { transform: translateX(200px); } }
+</style>
+<div class="box" id="moves"></div>
+<div class="box" id="late"></div>
+<div class="box" id="loops"></div>
+<div class="box" id="stops"></div>
+<script>
+  window.ended = [];
+  document.addEventListener('animationend', e => ended.push([e.target.id, performance.now()]));
+  setTimeout(() => { stops.style.animationPlayState = 'paused'; }, 250);
+  setTimeout(() => { stops.style.animationPlayState = 'running'; }, 750);
+</script>
+<div id="open-host"></div>
+<script>
+  document.getElementById('open-host').attachShadow({ mode: 'open' }).innerHTML =
+    '<style>@keyframes m { to { transform: translateX(200px) } } p { animation: m 1s linear forwards }</style><p>in a shadow</p>';
+</script>

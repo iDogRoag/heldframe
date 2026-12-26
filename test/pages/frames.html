@@ -1,0 +1,12 @@
+<!doctype html>
+<div id="box" style="width:20px;height:20px"></div>
+<script>
+  window.stamps = [];
+  const cancelled = requestAnimationFrame(() => { window.neverRuns = true; });
+  cancelAnimationFrame(cancelled);
+  requestAnimationFrame(function draw(time) {
+    stamps.push(time);
+    box.style.transform = `translateX(${time / 10}px)`;
+    requestAnimationFrame(draw);
+  });
+</script>

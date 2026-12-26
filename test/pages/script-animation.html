@@ -1,0 +1,15 @@
+<!doctype html>
+<style>div { width: 20px; height: 20px; }</style>
+<div id="plain"></div><div id="ahead"></div><div id="turns"></div><div id="held"></div>
+<script>
+  const slide = [{ transform: 'translateX(0px)' }, { transform: 'translateX(200px)' }];
+  const linear = { duration: 1000, fill: 'forwards' };
+  plain.animate(slide, linear).finished.then(() => { window.finishedAt = performance.now(); });
+  ahead.animate(slide, linear).currentTime = 500;
+  const turning = turns.animate(slide, linear);
+  setTimeout(() => turning.reverse(), 400);
+  const holding = held.animate(slide, linear);
+  setTimeout(() => holding.pause(), 300);
+  setTimeout(() => holding.play(), 600);
+  window.rate = turning.playbackRate;
+</script>

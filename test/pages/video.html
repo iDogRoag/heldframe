@@ -1,0 +1,21 @@
+<!doctype html>
+<style>video { width: 64px; height: 64px; display: block; }</style>
+<video id="film" src="counting.webm" autoplay muted></video>
+<video id="round" src="counting.webm" autoplay muted loop></video>
+<video id="fast" src="counting.webm" muted></video>
+<video id="still" src="counting.webm" muted></video>
+<script>
+  window.log = [];
+  film.addEventListener('ended', () => log.push(['ended', performance.now()]));
+  fast.playbackRate = 2;
+  setTimeout(() => fast.play(), 500);
+  setTimeout(() => fast.pause(), 1000);
+  setTimeout(() => { fast.currentTime = 2; }, 1500);
+  /** How bright the picture is that a video shows now, from 0 to 255. */
+  window.brightness = video => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 8, height: 8 });
+    const pen = canvas.getContext('2d');
+    pen.drawImage(video, 0, 0, 8, 8);
+    return pen.getImageData(4, 4, 1, 1).data[0];
+  };
+</script>

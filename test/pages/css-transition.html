@@ -1,0 +1,11 @@
+<!doctype html>
+<style>
+  #box { width: 100px; height: 20px; background: #000; transition: width 1s linear; }
+  #box.wide { width: 300px; }
+</style>
+<div id="box"></div>
+<script>
+  window.ended = [];
+  box.addEventListener('transitionend', () => ended.push(performance.now()));
+  setTimeout(() => box.classList.add('wide'), 500);
+</script>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twelve beads, one clock</title>
+<style>
+  :root {
+    --run: 836px; /* how far a bead slides */
+    --lap: 30s;   /* after one lap every bead is back at the left */
+    /* Half a swing of a pendulum, as a cosine. */
+    --swing: linear(0, 0.0015, 0.0062, 0.0138, 0.0245, 0.0381, 0.0545, 0.0737, 0.0955, 0.1198, 0.1464, 0.1753, 0.2061, 0.2388, 0.273, 0.3087, 0.3455, 0.3833, 0.4218, 0.4608, 0.5, 0.5392, 0.5782, 0.6167, 0.6545, 0.6913, 0.727, 0.7612, 0.7939, 0.8247, 0.8536, 0.8802, 0.9045, 0.9263, 0.9455, 0.9619, 0.9755, 0.9862, 0.9938, 0.9985, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1280px; height: 720px; overflow: hidden; position: relative;
+    background: #0d2a30; color: #dcebea;
+    font: 500 19px/1.3 "Avenir Next", "Segoe UI", Ubuntu, sans-serif;
+  }
+  .group { position: absolute; left: 60px; width: 1160px; height: 138px; }
+  .group:nth-of-type(1) { top: 40px; --bead: #ff7a59; }
+  .group:nth-of-type(2) { top: 194px; --bead: #ffcb47; }
+  .group:nth-of-type(3) { top: 348px; --bead: #5fd6b4; }
+  .group:nth-of-type(4) { top: 502px; --bead: #79b4ff; }
+  h2 { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 230px; font-size: 21px; font-weight: 600; }
+  .wires { position: absolute; left: 280px; top: 0; width: 880px; height: 138px; padding-top: 1px; background: #0d2a30; }
+  .wire { position: relative; height: 46px; }
+  .wire::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 2px; border-radius: 1px;
+    background: linear-gradient(#5b8087, #2c4d54);
+  }
+  .bead {
+    position: absolute; left: 0; top: 1px; width: 44px; height: 44px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 26%, #ffffffd9 0 3%, #ffffff00 24%),
+      radial-gradient(circle at 40% 34%, var(--bead) 38%, color-mix(in oklab, var(--bead), #04161a 52%) 100%);
+    box-shadow: 0 9px 12px -5px #00000073;
+  }
+
+  /* 1. A CSS animation. */
+  .by-animation .bead { animation: slide calc(var(--lap) / var(--swings) / 2) var(--swing) infinite alternate; }
+  @keyframes slide { to { transform: translateX(var(--run)); } }
+
+  /* 2. A CSS transition. A timer sends the bead to the other side each time. */
+  .by-transition .bead { transition: transform calc(var(--lap) / var(--swings) / 2) var(--swing); }
+  .by-transition .bead.right { transform: translateX(var(--run)); }
+
+  /* 4. A video. */
+  video { position: absolute; left: 280px; top: 0; width: 880px; height: 138px; }
+  footer { position: absolute; left: 60px; right: 60px; bottom: 26px; display: flex; justify-content: space-between; color: #8fb0b2; }
+  time { font-variant-numeric: tabular-nums; }
+
+  /* Only the beads that become the video: index.html?beads */
+  .making-video .group:not(:nth-of-type(4)), .making-video h2, .making-video footer, .making-video video { display: none; }
+  .making-video .group { left: -280px; top: 0; }
+</style>
+</head>
+<body>
+  <section class="group by-animation"><h2>CSS animation</h2>
+    <div class="wires">
+      <div class="wire" style="--swings: 3"><div class="bead"></div></div>
+      <div class="wire" style="--swings: 4"><div class="bead"></div></div>
+      <div class="wire" style="--swings: 5"><div class="bead"></div></div>
+    </div>
+  </section>
+  <section class="group by-transition"><h2>CSS transition</h2>
+    <div class="wires">
+      <div class="wire" style="--swings: 6"><div class="bead"></div></div>
+      <div class="wire" style="--swings: 7"><div class="bead"></div></div>
+      <div class="wire" style="--swings: 8"><div class="bead"></div></div>
+    </div>
+  </section>
+  <section class="group by-script"><h2>JavaScript</h2>
+    <div class="wires">
+      <div class="wire" style="--swings: 9"><div class="bead"></div></div>
+      <div class="wire" style="--swings: 10"><div class="bead"></div></div>
+      <div class="wire" style="--swings: 11"><div class="bead"></div></div>
+    </div>
+  </section>
+  <section class="group by-video"><h2>Video file</h2>
+    <video src="beads.webm" autoplay muted loop playsinline></video>
+  </section>
+  <footer><span>Each colour is moved in a different way. They stay together because there is one clock.</span><time>0.00</time></footer>
+
+<script>
+  const LAP = 30_000;
+  const RUN = 836;
+  const swingsOf = bead => Number(bead.parentElement.style.getPropertyValue('--swings'));
+
+  if (location.search === '?beads') {
+    document.body.classList.add('making-video');
+    document.querySelector('.by-video').classList.add('by-script');
+    document.querySelector('.by-video').insertAdjacentHTML('beforeend', `<div class="wires">${
+      [12, 13, 14].map(n => `<div class="wire" style="--swings: ${n}"><div class="bead"></div></div>`).join('')
+    }</div>`);
+  }
+
+  // 2. The timer behind the transitions.
+  for (const bead of document.querySelectorAll('.by-transition .bead')) {
+    const turn = () => bead.classList.toggle('right');
+    bead.getBoundingClientRect(); // so that the browser knows where it starts
+    turn();
+    setInterval(turn, LAP / swingsOf(bead) / 2);
+  }
+
+  // 3. A script that draws every frame.
+  const beads = [...document.querySelectorAll('.by-script .bead')];
+  const clock = document.querySelector('time');
+  const start = performance.now();
+  requestAnimationFrame(function draw() {
+    const passed = performance.now() - start;
+    for (const bead of beads) {
+      const place = (1 - Math.cos((2 * Math.PI * swingsOf(bead) * passed) / LAP)) / 2;
+      bead.style.transform = `translateX(${place * RUN}px)`;
+    }
+    clock.textContent = (passed / 1000).toFixed(2);
+    requestAnimationFrame(draw);
+  });
+</script>
+</body>
+</html>

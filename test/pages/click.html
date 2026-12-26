@@ -1,0 +1,8 @@
+<!doctype html>
+<style>
+  body { margin: 0; background: #fff; }
+  #bar { width: 0; height: 50px; background: #d02020; transition: width 1s linear; }
+  #bar.open { width: 400px; }
+  button { position: absolute; top: 100px; }
+</style>
+<div id="bar"></div><button onclick="bar.classList.add('open')">Open</button>
