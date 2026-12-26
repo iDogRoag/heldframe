@@ -2,13 +2,13 @@
 
 Records a web page as a smooth MP4.
 
-[![Twelve beads on wires, moved by CSS, JavaScript and a video file](example/film.jpg)](example/film.mp4)
+[![Twelve beads on wires, moved by CSS, JavaScript and a video file](example/film.webp)](example/index.html)
 
 A screen recorder films the page while it runs, so when the computer is busy, the film stutters. heldframe holds the page's clock instead. It moves the time forward by one picture, waits until everything is drawn, takes the picture, and goes on. A picture may take a second to make. The film is still smooth.
 
 CSS animations, CSS transitions, scripts and `<video>` all follow that one clock. You don't change the page.
 
-The film above is [one page](example/index.html) where each colour is moved in a different way. Click it to play.
+The film above is [one page](example/index.html) where each colour is moved in a different way. You see a small copy here; the [real film](https://github.com/iDogRoag/heldframe/raw/main/example/film.mp4) has 60 pictures a second.
 
 ## Use it
 
