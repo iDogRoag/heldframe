@@ -15,7 +15,7 @@ The film above is [one page](example/index.html) where each colour is moved in a
 You need [Node](https://nodejs.org) 20 or newer, [ffmpeg](https://ffmpeg.org/download.html), and Google Chrome.
 
 ```sh
-npm install github:iDogRoag/heldframe
+npm install heldframe
 npx heldframe https://example.com --seconds 8 --size 1920x1080 --output film.mp4
 ```
 
